@@ -5,7 +5,7 @@
   outputs =
     inputs@{ nixpkgs, flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = [ "x86_64-linux" ];
+      systems = [ "x86_64-linux" "aarch64-linux" ];
       perSystem =
         { lib, pkgs, ... }:
         let
@@ -110,6 +110,34 @@
               ];
               preFixup = null;
             });
+
+		  frame-client = (pkgs.callPackage ./frame-client.nix {}).overrideAttrs (finalAttrs: oldAttrs: {
+			# Filter the directories and files we don't need to keep to avoid needless rebuilds
+			src = lib.cleanSourceWith {
+			  filter =
+				name: type:
+				let
+				  baseName = baseNameOf (toString name);
+				in
+				(lib.cleanSourceFilter name type)
+				&& !(
+				  (
+					type == "directory"
+					&& (baseName == ".direnv" || baseName == ".cxx" || lib.hasPrefix "build" baseName)
+				  )
+				  || baseName == ".envrc"
+				);
+			  src = ./.;
+			};
+			version = "next";
+            postUnpack = null;
+            separateDebugInfo = false;
+
+			cmakeFlags = (lib.filter (flag: !lib.hasInfix "GIT_" flag) oldAttrs.cmakeFlags) ++ [
+			  (lib.cmakeFeature "GIT_DESC" "nightly")
+			  (lib.cmakeFeature "GIT_COMMIT" "nightly")
+			];
+		  });
           };
           devShells.default = package.overrideAttrs (oldAttrs: {
             buildInputs = oldAttrs.buildInputs ++ devBuildInputs;
