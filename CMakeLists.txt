@@ -247,6 +247,34 @@ if (WIVRN_BUILD_CLIENT AND NOT ANDROID)
     if (WIVRN_USE_SYSTEM_LIBKTX)
         find_package(Ktx REQUIRED)
     endif()
+
+    if (WIVRN_USE_SYSTEM_SIMDJSON)
+        find_package(Simdjson REQUIRED)
+    endif()
+
+    if (WIVRN_USE_SYSTEM_SPDLOG)
+        find_package(Spdlog REQUIRED)
+    endif()
+
+    if (WIVRN_USE_SYSTEM_GLM)
+        find_package(glm REQUIRED)
+    endif()
+
+    if (WIVRN_USE_SYSTEM_FASTGLTF)
+        find_package(Fastgltf REQUIRED)
+    endif()
+
+    if (WIVRN_USE_SYSTEM_UNI_ALGO)
+        find_package(Uni-algo REQUIRED)
+    endif()
+
+    if (WIVRN_USE_SYSTEM_ENTT)
+        find_package(EnTT REQUIRED)
+	endif()
+
+    if (WIVRN_USE_SYSTEM_SPIRV_REFLECT)
+        find_package(Spirv-reflect REQUIRED)
+    endif()
 endif()
 
 if(ANDROID)

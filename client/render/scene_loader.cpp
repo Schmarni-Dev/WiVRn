@@ -45,10 +45,7 @@
 #include <glm/fwd.hpp>
 #include <limits>
 #include <ranges>
-#include <simdjson/dom.h>
-#include <simdjson/dom/element.h>
-#include <simdjson/dom/object.h>
-#include <simdjson/error.h>
+#include <simdjson.h>
 #include <spdlog/spdlog.h>
 #include <string>
 #include <vulkan/vulkan_format_traits.hpp>

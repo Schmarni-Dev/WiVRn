@@ -11,7 +11,7 @@ set(SPIRV_REFLECT_EXECUTABLE OFF)
 set(SPIRV_REFLECT_STATIC_LIB ON)
 set(SPIRV_REFLECT_INSTALL OFF)
 
-FetchContent_MakeAvailable(simdjson spdlog glm fastgltf imgui stb implot uni-algo entt spirv-reflect)
+FetchContent_MakeAvailable(imgui implot stb)
 
 if(ANDROID)
 
@@ -41,6 +41,33 @@ else()
         FetchContent_MakeAvailable(libktx)
     endif()
 
+    if (NOT WIVRN_USE_SYSTEM_SIMDJSON)
+        FetchContent_MakeAvailable(simdjson)
+    endif()
+
+    if (NOT WIVRN_USE_SYSTEM_SPDLOG)
+        FetchContent_MakeAvailable(spdlog)
+    endif()
+
+    if (NOT WIVRN_USE_SYSTEM_GLM)
+        FetchContent_MakeAvailable(glm)
+    endif()
+
+    if (NOT WIVRN_USE_SYSTEM_FASTGLTF)
+        FetchContent_MakeAvailable(fastgltf)
+    endif()
+
+    if (NOT WIVRN_USE_SYSTEM_UNI_ALGO)
+        FetchContent_MakeAvailable(uni-algo)
+    endif()
+
+    if (NOT WIVRN_USE_SYSTEM_ENTT)
+        FetchContent_MakeAvailable(entt)
+    endif()
+
+    if (NOT WIVRN_USE_SYSTEM_SPIRV_REFLECT)
+        FetchContent_MakeAvailable(spirv-reflect)
+    endif()
 endif()
 
 
@@ -124,6 +151,10 @@ else()
     else()
         FetchContent_MakeAvailable(openxr_loader)
         target_link_libraries(wivrn openxr_loader)
+    endif()
+
+    if (WIVRN_USE_SYSTEM_SIMDJSON)
+        target_link_libraries(wivrn simdjson::simdjson)
     endif()
 
     target_link_libraries(wivrn Fontconfig::Fontconfig CURL::libcurl)
@@ -301,7 +332,9 @@ set(LICENSES_DIR "${ASSETS_DIR}/licenses")
 
 file(MAKE_DIRECTORY "${LICENSES_DIR}")
 file(COPY_FILE "${CMAKE_SOURCE_DIR}/COPYING" "${LICENSES_DIR}/WiVRn")
-file(COPY_FILE "${simdjson_SOURCE_DIR}/LICENSE" "${LICENSES_DIR}/simdjson")
+if (SIMDJSON_SOURCE_DIR)
+    file(COPY_FILE "${SIMDJSON_SOURCE_DIR}/LICENSE" "${LICENSES_DIR}/simdjson")
+endif()
 file(COPY_FILE "${CMAKE_SOURCE_DIR}/LICENSE-OFL-1.1" "${LICENSES_DIR}/FontAwesome")
 if (OPENXR_SOURCE_DIR)
     file(COPY_FILE "${OPENXR_SOURCE_DIR}/LICENSE" "${LICENSES_DIR}/openxr-loader")
